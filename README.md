@@ -2,7 +2,10 @@
 
 Acesse e estude direto pelo celular ou computador:
 
-**Link da Plataforma Online (GitHub Pages):**
+**📱 Aplicativo Leve para Celular (PWA Instalável e 100% Offline — IA Pocket):**
+https://samuelafs333.github.io/curso-ia-plataforma/app/
+
+**🖥 Plataforma Completa Desktop / Navegador:**
 https://samuelafs333.github.io/curso-ia-plataforma/
 
 ---

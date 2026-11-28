@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>IA Pocket — Meu App de Estudos</title>
+  <meta name="description" content="Aplicativo pessoal e leve para estudar os 8 módulos (128 aulas) de Inteligência Artificial offline no celular.">
+  <meta name="theme-color" content="#090d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IA Pocket">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="IA Pocket" class="brand-icon">
+        <div style="min-width:0">
+          <div class="brand-title" id="top-title">IA Pocket</div>
+          <span class="brand-sub" id="top-sub">128 aulas • Offline</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-install-top" class="icon-btn install-pill" style="display:none" onclick="triggerInstall()">Instalar</button>
+        <button class="icon-btn" onclick="cycleFontSize()" title="Tamanho do texto" aria-label="Tamanho do texto">A±</button>
+        <button class="icon-btn" id="btn-theme" onclick="toggleTheme()" title="Tema" aria-label="Alternar tema">☀️</button>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="main" id="app-main">
+      <!-- 1. INÍCIO (PAINEL PESSOAL) -->
+      <section id="view-home" class="view active"></section>
+
+      <!-- 2. TRILHA (MÓDULOS + LEITOR) -->
+      <section id="view-trilha" class="view">
+        <div id="trilha-list-wrap"></div>
+        <div id="trilha-reader-wrap" style="display:none"></div>
+      </section>
+
+      <!-- 3. LABS INTERATIVOS -->
+      <section id="view-labs" class="view"></section>
+
+      <!-- 4. CARDS & GLOSSÁRIO -->
+      <section id="view-cards" class="view"></section>
+
+      <!-- 5. PROVA / SIMULADO -->
+      <section id="view-prova" class="view"></section>
+    </main>
+
+    <!-- Barra Fixa do Leitor de Aula -->
+    <div id="reader-bar" class="reader-bar">
+      <button class="btn btn-sm" onclick="navLesson(-1)">← Anterior</button>
+      <button id="reader-done-btn" class="btn btn-sm btn-primary" onclick="toggleCurrentLessonDone()">Concluir ✓</button>
+      <button class="btn btn-sm" onclick="navLesson(1)">Próxima →</button>
+    </div>
+
+    <!-- Bottom Navigation Bar (Estilo App Nativo) -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span class="ico">🏠</span><span>Início</span>
+      </button>
+      <button class="nav-btn" data-tab="trilha" onclick="switchTab('trilha')">
+        <span class="ico">📚</span><span>Trilha</span>
+      </button>
+      <button class="nav-btn" data-tab="labs" onclick="switchTab('labs')">
+        <span class="ico">🧪</span><span>Labs</span>
+      </button>
+      <button class="nav-btn" data-tab="cards" onclick="switchTab('cards')">
+        <span class="ico">🃏</span><span>Cards</span>
+      </button>
+      <button class="nav-btn" data-tab="prova" onclick="switchTab('prova')">
+        <span class="ico">📝</span><span>Prova</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Instalar iOS / Backup -->
+  <div id="modal-bg" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-sheet" id="modal-body"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
