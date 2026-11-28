@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Estudos de IA — Módulos 0 a 7 (128 Aulas)</title>
+    <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+    <style>
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+        }
+        .prose-ia p { font-size: 14px; line-height: 1.7; margin-bottom: 0.9rem; color: var(--foreground); }
+        .prose-ia p.num-item { padding-left: 0.9rem; border-left: 2px solid var(--primary); margin-bottom: 0.75rem; }
+        .prose-ia ul { list-style: disc; padding-left: 1.35rem; margin-bottom: 0.9rem; }
+        .prose-ia li { font-size: 14px; line-height: 1.65; margin-bottom: 0.35rem; color: var(--foreground); }
+        .prose-ia strong { font-weight: 700; color: var(--foreground); }
+        .prose-ia em { font-style: italic; }
+        .prose-ia code { padding: 0.1rem 0.35rem; border-radius: 0.3rem; background: var(--secondary); color: var(--primary); font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+        .prose-ia blockquote { border-left: 4px solid var(--primary); padding: 0.65rem 1rem; margin: 0.9rem 0; font-style: italic; font-size: 13px; color: var(--muted-foreground); background: color-mix(in srgb, var(--secondary) 35%, transparent); border-radius: 0 0.5rem 0.5rem 0; }
+        .prose-ia .tbl-wrap { overflow-x: auto; margin: 1rem 0 1.25rem; border-radius: 0.5rem; border: 1px solid var(--border); }
+        .prose-ia table { width: 100%; text-align: left; border-collapse: collapse; }
+        .prose-ia th { padding: 0.65rem 0.75rem; font-size: 12px; font-weight: 700; background: var(--secondary); border-bottom: 1px solid var(--border); color: var(--foreground); }
+        .prose-ia td { padding: 0.65rem 0.75rem; font-size: 13px; line-height: 1.5; border-bottom: 1px solid var(--border); color: var(--foreground); }
+        .prose-ia tbody tr:nth-child(even) { background: var(--content); }
+        .prose-ia tbody tr:nth-child(odd) { background: var(--card); }
+        .prose-card p, .prose-card li { font-size: 13px; line-height: 1.6; margin-bottom: 0.45rem; color: var(--foreground); }
+        .prose-card ul { list-style: disc; padding-left: 1.2rem; }
+        .prose-card strong { font-weight: 700; color: var(--foreground); }
+        .prose-card code { padding: 0.1rem 0.3rem; border-radius: 0.25rem; background: var(--secondary); color: var(--primary); font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--background); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden antialiased selection:bg-[var(--primary)] selection:text-[var(--primary-foreground)]">
+
+    <!-- Header Principal -->
+    <header class="h-14 border-b border-[var(--border)] bg-[var(--card)] px-4 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center space-x-3">
+            <button onclick="toggleMobileSidebar()" class="md:hidden p-2 rounded-lg hover:bg-[var(--secondary)] text-[var(--foreground)]" aria-label="Abrir Menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+            <div class="flex items-center space-x-2">
+                <span class="p-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-black text-xs shadow-sm">IA</span>
+                <div>
+                    <h1 class="text-xs font-extrabold text-[var(--foreground)] tracking-tight">Curso Definitivo de IA (Módulos 0 a 7)</h1>
+                    <p class="text-xs text-[var(--muted-foreground)]">128 Aulas, 8 Labs Interativos, Flashcards e Simulado</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Abas de Navegação -->
+        <nav class="hidden md:flex items-center space-x-1 bg-[var(--background)] p-1 rounded-xl border border-[var(--border)]">
+            <button onclick="switchTab('aulas')" id="tab-btn-aulas" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm">Aulas (128)</button>
+            <button onclick="switchTab('labs')" id="tab-btn-labs" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Labs (8)</button>
+            <button onclick="switchTab('flashcards')" id="tab-btn-flashcards" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Flashcards (64+)</button>
+            <button onclick="switchTab('simulado')" id="tab-btn-simulado" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Simulado</button>
+            <button onclick="switchTab('glossario')" id="tab-btn-glossario" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Glossário</button>
+        </nav>
+
+        <!-- Barra de Progresso Global & Ações -->
+        <div class="flex items-center space-x-4">
+            <div class="hidden lg:flex items-center space-x-2">
+                <span id="global-progress-text" class="text-xs font-mono font-bold text-[var(--muted-foreground)]">0 / 128 (0%)</span>
+                <div class="w-24 h-2 bg-[var(--secondary)] rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+            <button onclick="resetAllProgress()" title="Zerar Progresso" class="p-2 rounded-lg bg-[var(--secondary)] hover:bg-[var(--error)]/20 text-[var(--muted-foreground)] hover:text-[var(--error)] transition-colors text-xs">
+                🔄
+            </button>
+        </div>
+    </header>
+
+    <!-- Subheader de Abas para Mobile -->
+    <div class="md:hidden flex items-center justify-around bg-[var(--card)] border-b border-[var(--border)] p-1 text-xs shrink-0 overflow-x-auto">
+        <button onclick="switchTab('aulas')" id="mob-tab-btn-aulas" class="px-2.5 py-1.5 font-bold text-[var(--primary)] border-b-2 border-[var(--primary)]">Aulas</button>
+        <button onclick="switchTab('labs')" id="mob-tab-btn-labs" class="px-2.5 py-1.5 font-medium text-[var(--muted-foreground)]">Labs (8)</button>
+        <button onclick="switchTab('flashcards')" id="mob-tab-btn-flashcards" class="px-2.5 py-1.5 font-medium text-[var(--muted-foreground)]">Cards</button>
+        <button onclick="switchTab('simulado')" id="mob-tab-btn-simulado" class="px-2.5 py-1.5 font-medium text-[var(--muted-foreground)]">Simulado</button>
+        <button onclick="switchTab('glossario')" id="mob-tab-btn-glossario" class="px-2.5 py-1.5 font-medium text-[var(--muted-foreground)]">Glossário</button>
+    </div>
+
+    <!-- Layout Principal -->
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <!-- Sidebar / Barra Lateral com Acordeão -->
+        <aside id="sidebar" class="w-80 bg-[var(--card)] border-r border-[var(--border)] flex flex-col shrink-0 absolute md:relative inset-y-0 left-0 z-30 transform -translate-x-full md:translate-x-0 transition-transform duration-200">
+            <div class="p-3 border-b border-[var(--border)] space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-[var(--foreground)] uppercase tracking-wider">Módulos & Aulas</span>
+                    <button onclick="toggleMobileSidebar()" class="md:hidden text-xs text-[var(--muted-foreground)]">✕</button>
+                </div>
+                <!-- Busca de Aulas -->
+                <input type="text" id="sidebar-search" placeholder="Buscar aula ou termo..." oninput="handleSidebarSearch()" class="w-full px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                
+                <!-- Botões Rápidos: Minimizar Todos / Expandir Todos -->
+                <div class="flex space-x-2 pt-1">
+                    <button onclick="collapseAllModules()" class="flex-1 py-1 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-semibold transition-colors">Minimizar Todos</button>
+                    <button onclick="expandAllModules()" class="flex-1 py-1 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-semibold transition-colors">Expandir Todos</button>
+                </div>
+            </div>
+
+            <!-- Lista de Módulos (Acordeão) -->
+            <div id="modules-accordion" class="flex-1 overflow-y-auto p-2 space-y-2">
+                <!-- Gerado dinamicamente via JS -->
+            </div>
+        </aside>
+
+        <!-- Backdrop para Mobile Sidebar -->
+        <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden"></div>
+
+        <!-- Conteúdo Principal / Área de Trabalho -->
+        <main id="main-content" class="flex-1 flex flex-col overflow-hidden bg-[var(--background)]">
+            
+            <!-- ABA AULAS -->
+            <div id="tab-content-aulas" class="flex-1 flex flex-col md:flex-row overflow-hidden">
+                <!-- Leitor de Aula -->
+                <div class="flex-1 flex flex-col overflow-y-auto p-4 md:p-8 max-w-4xl mx-auto w-full space-y-6">
+                    <!-- Topo da Aula (Breadcrumb & Navegação) -->
+                    <div class="flex items-center justify-between bg-[var(--card)] border border-[var(--border)] p-3 rounded-xl">
+                        <div class="flex items-center space-x-2">
+                            <span id="lesson-badge-mod" class="px-2 py-0.5 rounded font-mono text-xs bg-[var(--secondary)] text-[var(--primary)] font-bold">M0</span>
+                            <span id="lesson-breadcrumb" class="text-xs text-[var(--muted-foreground)] font-medium">Módulo 0 > Aula 0.1</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="navigateLesson(-1)" class="px-3 py-1 rounded-lg bg-[var(--secondary)] hover:bg-[var(--border)] text-xs text-[var(--foreground)] font-semibold transition-all">← Anterior</button>
+                            <button onclick="navigateLesson(1)" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-sm hover:opacity-90 transition-all">Próxima →</button>
+                        </div>
+                    </div>
+
+                    <!-- Cartão da Aula -->
+                    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm space-y-6">
+                        <div class="space-y-2 pb-4 border-b border-[var(--border)]">
+                            <div class="flex items-center justify-between">
+                                <h2 id="lesson-title" class="text-lg md:text-xl font-extrabold text-[var(--foreground)]">Título da Aula</h2>
+                                <button id="btn-complete-lesson" onclick="toggleLessonComplete()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-bold transition-all">Marcar como Concluída</button>
+                            </div>
+                        </div>
+
+                        <!-- Seções da Aula -->
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xs font-bold text-[var(--primary)] uppercase tracking-wider mb-3">Explicação Aprofundada</h3>
+                                <div id="lesson-explicacao" class="prose-ia text-[var(--foreground)]"></div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                                <h3 class="text-xs font-bold text-[var(--warning)] uppercase tracking-wider mb-2">Analogia para Palco</h3>
+                                <div id="lesson-analogia" class="prose-card text-[var(--foreground)]"></div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                                <h3 class="text-xs font-bold text-[var(--error)] uppercase tracking-wider mb-2">Mitos vs. Realidade</h3>
+                                <div id="lesson-mitos" class="prose-card text-[var(--foreground)]"></div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+                                <h3 class="text-xs font-bold text-[var(--success)] uppercase tracking-wider mb-2">Pontos-Chave para Memorizar</h3>
+                                <div id="lesson-pontos" class="prose-card text-[var(--foreground)]"></div>
+                            </div>
+
+                            <!-- Quiz da Aula -->
+                            <div class="p-5 rounded-xl bg-[var(--secondary)]/30 border border-[var(--border)] space-y-4">
+                                <h3 class="text-xs font-bold text-[var(--foreground)] uppercase tracking-wider">Quiz de Fixação</h3>
+                                <p id="lesson-quiz-pergunta" class="text-xs font-bold text-[var(--foreground)]"></p>
+                                <div id="lesson-quiz-alternativas" class="space-y-2"></div>
+                                <div id="lesson-quiz-feedback" class="hidden p-3 rounded-lg text-xs font-semibold"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA LABS (8 Laboratórios) -->
+            <div id="tab-content-labs" class="hidden flex-1 overflow-y-auto p-4 md:p-8 max-w-5xl mx-auto w-full space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-base font-extrabold text-[var(--foreground)]">Laboratórios Práticos Interativos (8 Labs)</h2>
+                    <p class="text-xs text-[var(--muted-foreground)]">Experimente conceitos fundamentais e avançados de IA ao vivo.</p>
+                </div>
+
+                <!-- Seletor de Labs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button onclick="switchLab(1)" id="lab-btn-1" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all">Lab 1: Software vs. IA</button>
+                    <button onclick="switchLab(2)" id="lab-btn-2" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all">Lab 2: Neurônio Artificial</button>
+                    <button onclick="switchLab(3)" id="lab-btn-3" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all">Lab 3: Overfitting & Underfitting</button>
+                    <button onclick="switchLab(4)" id="lab-btn-4" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all">Lab 4: Hierarquia da IA</button>
+                    <button onclick="switchLab(5)" id="lab-btn-5" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all">Lab 5: Tokenizador & Temperatura</button>
+                    <button onclick="switchLab(6)" id="lab-btn-6" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all">Lab 6: Calculadora VRAM</button>
+                    <button onclick="switchLab(7)" id="lab-btn-7" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all">Lab 7: Construtor de Prompt</button>
+                    <button onclick="switchLab(8)" id="lab-btn-8" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all">Lab 8: Custo de API & ROI</button>
+                </div>
+
+                <!-- Container do Lab Ativo -->
+                <div id="lab-container" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
+                    <!-- Renderizado dinamicamente -->
+                </div>
+            </div>
+
+            <!-- ABA FLASHCARDS -->
+            <div id="tab-content-flashcards" class="hidden flex-1 overflow-y-auto p-4 md:p-8 max-w-3xl mx-auto w-full space-y-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-base font-extrabold text-[var(--foreground)]">Flashcards de Revisão (64+ Cartões)</h2>
+                        <p class="text-xs text-[var(--muted-foreground)]">Fixe os conceitos-chave de todos os módulos por repetição espaçada.</p>
+                    </div>
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <select id="flashcard-mod-filter" onchange="filterFlashcards()" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] font-semibold">
+                            <option value="todos">Todos os Módulos (64+)</option>
+                            <option value="0">Módulo 0</option>
+                            <option value="1">Módulo 1</option>
+                            <option value="2">Módulo 2</option>
+                            <option value="3">Módulo 3</option>
+                            <option value="4">Módulo 4</option>
+                            <option value="5">Módulo 5</option>
+                            <option value="6">Módulo 6</option>
+                            <option value="7">Módulo 7</option>
+                        </select>
+                        <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-xs font-bold hover:bg-[var(--border)] transition-all">Embaralhar</button>
+                    </div>
+                </div>
+
+                <!-- Card de Flashcard -->
+                <div class="flex flex-col items-center space-y-4">
+                    <div class="w-full h-64 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 flex flex-col justify-between cursor-pointer shadow-md select-none relative group transition-all" onclick="flipFlashcard()">
+                        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                            <span id="flashcard-counter" class="font-mono">Cartão 1 / 64</span>
+                            <span id="flashcard-badge" class="px-2 py-0.5 rounded bg-[var(--secondary)] font-bold text-[var(--primary)]">Módulo 0</span>
+                        </div>
+                        <div class="text-center space-y-2 my-auto">
+                            <h3 id="flashcard-front" class="text-base font-bold text-[var(--foreground)] leading-snug">Pergunta do Flashcard...</h3>
+                            <p id="flashcard-back" class="text-xs text-[var(--muted-foreground)] hidden leading-relaxed pt-2 border-t border-[var(--border)]">Resposta do Flashcard...</p>
+                        </div>
+                        <div class="text-center text-xs text-[var(--primary)] font-semibold group-hover:underline">Clique para virar o cartão ↻</div>
+                    </div>
+
+                    <!-- Controles de Domínio -->
+                    <div class="flex items-center justify-center space-x-3 w-full">
+                        <button onclick="rateFlashcard('revisar')" class="flex-1 py-2.5 rounded-xl bg-[var(--error)]/10 border border-[var(--error)]/30 text-[var(--error)] text-xs font-bold hover:bg-[var(--error)]/20 transition-all">Precisa Revisar</button>
+                        <button onclick="rateFlashcard('dominado')" class="flex-1 py-2.5 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/30 text-[var(--success)] text-xs font-bold hover:bg-[var(--success)]/20 transition-all">Dominado ✓</button>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)] font-mono">Dominados: <span id="flashcard-mastered-count" class="text-[var(--success)] font-bold">0</span> / 64</div>
+                </div>
+            </div>
+
+            <!-- ABA SIMULADO -->
+            <div id="tab-content-simulado" class="hidden flex-1 overflow-y-auto p-4 md:p-8 max-w-4xl mx-auto w-full space-y-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-base font-extrabold text-[var(--foreground)]">Simulado Oficial da Formação</h2>
+                        <p class="text-xs text-[var(--muted-foreground)]">Teste seus conhecimentos com questões de múltipla escolha.</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <select id="simulado-mode-select" onchange="changeSimuladoMode()" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] font-semibold">
+                            <option value="mini">Mini-Simulado Rápido (15 aleatórias)</option>
+                            <option value="completo">Simulado Completo (Todas as 128)</option>
+                            <option value="m0">Módulo 0 Apenas</option>
+                            <option value="m1">Módulo 1 Apenas</option>
+                            <option value="m2">Módulo 2 Apenas</option>
+                            <option value="m3">Módulo 3 Apenas</option>
+                            <option value="m4">Módulo 4 Apenas</option>
+                            <option value="m5">Módulo 5 Apenas</option>
+                            <option value="m6">Módulo 6 Apenas</option>
+                            <option value="m7">Módulo 7 Apenas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="simulado-questions-container" class="space-y-6">
+                    <!-- Renderizado dinamicamente -->
+                </div>
+            </div>
+
+            <!-- ABA GLOSSÁRIO -->
+            <div id="tab-content-glossario" class="hidden flex-1 overflow-y-auto p-4 md:p-8 max-w-5xl mx-auto w-full space-y-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-base font-extrabold text-[var(--foreground)]">Glossário "IA para Humanos" (64+ Termos)</h2>
+                        <p class="text-xs text-[var(--muted-foreground)]">Termos técnicos explicados de forma simples com analogias de palco.</p>
+                    </div>
+                    <input type="text" id="glossary-search" placeholder="Pesquisar termo..." oninput="filterGlossary()" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] w-full sm:w-64">
+                </div>
+
+                <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Renderizado dinamicamente -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Script de Dados e Lógica da Plataforma -->
+    <script>
+        const lessonsData = {{lessons_json}};
+
+        // Estado Global da Aplicação
+        let currentLessonId = lessonsData.length > 0 ? lessonsData[0].id : "0.1";
+        let activeTab = "aulas";
+        let activeLabId = 1;
+        let completedLessons = safeGet("ia_completed_lessons", {});
+        let collapsedModules = safeGet("ia_collapsed_modules", {});
+        let sidebarSearchQuery = "";
+        
+        // Flashcards State
+        let flashcardIndex = 0;
+        let flashcardModFilter = "todos";
+        let flashcardFlipped = false;
+        let masteredFlashcards = safeGet("ia_mastered_flashcards", {});
+
+        // Simulado State
+        let simuladoMode = "mini";
+        let simuladoQuestions = [];
+        let simuladoAnswers = {};
+        let simuladoSubmitted = false;
+
+        // Glossário State
+        let glossarySearchQuery = "";
+
+        // Base de Flashcards (8 por módulo, M0 a M7)
+        const flashcardsData = [
+            // Módulo 0
+            {modulo: 0, front: "O que é um Algoritmo?", back: "Uma sequência finita de instruções claras e inequívocas para resolver um problema ou executar uma tarefa."},
+            {modulo: 0, front: "Qual a diferença entre dados Estruturados e Não Estruturados?", back: "Estruturados possuem formato fixo (tabelas, SQL); Não Estruturados são livres (vídeos, áudios, textos, imagens)."},
+            {modulo: 0, front: "O que significa 'GIGO' em computação?", back: "'Garbage In, Garbage Out' — se você alimenta um sistema com dados ruins, o resultado será incorreto."},
+            {modulo: 0, front: "O que é Cloud Computing?", back: "Acesso sob demanda a recursos computacionais (servidores, armazenamento, IA) pela internet."},
+            {modulo: 0, front: "O que é uma API?", back: "'Application Programming Interface' — um contrato padronizado que permite a softwares conversarem entre si."},
+            {modulo: 0, front: "O que é Criptografia?", back: "Técnica para proteger informações transformando-as em formatos ilegíveis sem a chave correta."},
+            {modulo: 0, front: "O que é um Sistema Distribuído?", back: "Rede de computadores independentes que cooperam para parecer um único sistema coeso."},
+            {modulo: 0, front: "O que é Lógica Booleana?", back: "Álgebra baseada em valores binários (Verdadeiro/Falso ou 1/0), fundação de todos os circuitos digitais."},
+
+            // Módulo 1
+            {modulo: 1, front: "O que é o Teste de Turing?", back: "Proposta de Alan Turing para avaliar se uma máquina exibe comportamento inteligente indistinguível de um humano."},
+            {modulo: 1, front: "Qual a diferença entre AI, Machine Learning e Deep Learning?", back: "IA é o guarda-chuva; ML é aprendizado por dados estatísticos; Deep Learning usa redes neurais profundas."},
+            {modulo: 1, front: "O que foi o 'Inverno da IA'?", back: "Períodos de cortes drásticos de financiamento e ceticismo devido a promessas exageradas não cumpridas."},
+            {modulo: 1, front: "O que é Aprendizado Supervisionado?", back: "Treinamento de modelos usando pares de entrada e respostas corretas rotuladas por humanos."},
+            {modulo: 1, front: "O que é Aprendizado por Reforço?", back: "Método onde um agente aprende a tomar decisões maximizando recompensas e minimizando punições."},
+            {modulo: 1, front: "O que é Overfitting (Sobreajuste)?", back: "Quando o modelo decora os dados de treino e falha terrivelmente ao generalizar para novos dados."},
+            {modulo: 1, front: "O que é uma Rede Neural Artificial?", back: "Modelo matemático inspirado no cérebro biológico com camadas de neurônios interconectados."},
+            {modulo: 1, front: "O que é Viés Algorítmico?", back: "Tendência de sistemas de IA produzirem resultados discriminatórios devido a dados de treino viciados."},
+
+            // Módulo 2
+            {modulo: 2, front: "O que é um LLM (Large Language Model)?", back: "Modelo de linguagem treinado em vastos volumes de texto para prever o próximo token com base em contexto."},
+            {modulo: 2, front: "O que é um Token?", back: "Função de fragmentação de texto (palavras ou pedaços de palavras) processada por LLMs (ex: 1 token ≈ 0.75 palavras em inglês)."},
+            {modulo: 2, front: "O que é a Arquitetura Transformer?", back: "Arquitetura introduzida pelo Google em 2017 baseada no mecanismo de auto-atenção (Self-Attention)."},
+            {modulo: 2, front: "O que é a Temperatura na geração de LLMs?", back: "Parâmetro que controla a aleatoriedade: valores baixos (0.0) geram respostas determinísticas; altos (>1.0) geram criatividade."},
+            {modulo: 2, front: "O que é Alucinação em LLMs?", back: "Quando o modelo gera informações falsas, inventadas ou incorretas com extrema confiança."},
+            {modulo: 2, front: "O que é Janela de Contexto?", back: "O limite máximo de tokens (entrada + saída) que o modelo consegue processar simultaneamente em uma sessão."},
+            {modulo: 2, front: "O que é Fine-Tuning?", back: "Processo de adaptar um modelo pré-treinado em um dataset específico de domínio para refinar seu comportamento."},
+            {modulo: 2, front: "O que é RLHF (Reinforcement Learning from Human Feedback)?", back: "Técnica de alinhamento onde humanos avaliam respostas do LLM para guiar o modelo a ser útil e inofensivo."},
+
+            // Módulo 3
+            {modulo: 3, front: "O que é VRAM e por que é crítica para IA?", back: "Video RAM — memória de alta velocidade na placa gráfica essencial para armazenar pesos de modelos durante inferência."},
+            {modulo: 3, front: "O que é Quantização de Modelos?", back: "Técnica de compactação que reduz a precisão dos pesos (ex: de FP16 para INT8 ou Q4) economizando VRAM com perda mínima de acurácia."},
+            {modulo: 3, front: "Qual a diferença entre CPU e GPU?", back: "CPU lida com tarefas sequenciais complexas; GPU possui milhares de núcleos para processamento paralelo massivo."},
+            {modulo: 3, front: "O que são TPUs?", back: "Processadores específicos projetados pelo Google para acelerar cargas de trabalho de redes neurais e tensores."},
+            {modulo: 3, front: "O que é Latência de Inferência?", back: "O tempo que o modelo leva para gerar a resposta após o envio do prompt (medido em tokens por segundo)."},
+            {modulo: 3, front: "O que é Computação de Borda (Edge AI)?", back: "Execução de modelos de IA diretamente em dispositivos locais (smartphones, IoT) sem depender da nuvem."},
+            {modulo: 3, front: "O que é Throughput?", back: "A capacidade de processamento total (ex: quantidade de requisições ou tokens processados por segundo)."},
+            {modulo: 3, front: "O que são Clusters de GPUs?", back: "Centenas ou milhares de GPUs conectadas por redes de ultra-alta velocidade para treinar modelos gigantescos."},
+
+            // Módulo 4
+            {modulo: 4, front: "O que é Engenharia de Prompt?", back: "A arte e ciência de estruturar instruções precisas para guiar modelos de IA a produzirem os resultados desejados."},
+            {modulo: 4, front: "O que significa o framework PCTRF?", back: "Persona, Contexto, Tarefa, Restrições e Formato — os 5 pilares fundamentais para prompts corporativos perfeitos."},
+            {modulo: 4, front: "O que é Few-Shot Prompting?", back: "Técnica de incluir exemplos resolvidos no prompt antes de solicitar a tarefa principal para calibrar o modelo."},
+            {modulo: 4, front: "O que é Chain-of-Thought (CoT)?", back: "Estratégia que instrui o modelo a pensar passo a passo antes de dar a resposta final, reduzindo erros lógicos."},
+            {modulo: 4, front: "O que é Prompt Injection?", back: "Vulnerabilidade de segurança onde instruções maliciosas injetadas por usuários sequestram o comportamento do agente."},
+            {modulo: 4, front: "O que é System Prompt (Prompt de Sistema)?", back: "Instrução inicial invisível ao usuário final que define o comportamento, diretrizes e persona raiz do LLM."},
+            {modulo: 4, front: "O que é Retrieval-Augmented Generation (RAG)?", back: "Técnica que busca documentos em bases externas e injeta no prompt para fundamentar respostas em dados reais."},
+            {modulo: 4, front: "O que é Temperature Zero na prática?", back: "Configuração de temperatura em 0.0 para obter respostas consistentes e determinísticas em tarefas analíticas."},
+
+            // Módulo 5
+            {modulo: 5, front: "O que é um Agente de IA?", back: "Um sistema autônomo baseado em LLM capaz de planejar, usar ferramentas (ferramentas/APIs) e executar loops para atingir objetivos."},
+            {modulo: 5, front: "O que é o padrão ReAct (Reason + Act)?", back: "Ciclo onde o agente raciocina sobre o problema, decide uma ação, executa, observa o resultado e repete."},
+            {modulo: 5, front: "O que é uma Vector Database (Banco Vetorial)?", back: "Banco de dados otimizado para armazenar e buscar embeddings vetoriais por similaridade semântica."},
+            {modulo: 5, front: "O que são Embeddings?", back: "Representações numéricas (vetores) de palavras ou documentos que capturam seu significado semântico em alta dimensionalidade."},
+            {modulo: 5, front: "O que é Semantic Search (Busca Semântica)?", back: "Busca baseada no significado conceitual da consulta e não em correspondência exata de palavras-chave."},
+            {modulo: 5, front: "O que é LangChain / LlamaIndex?", back: "Frameworks populares para desenvolvimento de aplicativos alimentados por LLMs, conexão com dados e agentes."},
+            {modulo: 5, front: "O que é Multi-Agent Systems?", back: "Arquiteturas onde múltiplos agentes especializados colaboram (ex: pesquisador, redator, revisor) para tarefas complexas."},
+            {modulo: 5, front: "O que é Function Calling?", back: "Capacidade do LLM de gerar chamadas estruturadas para funções e APIs externas com base na solicitação do usuário."},
+
+            // Módulo 6
+            {modulo: 6, front: "O que é ROI em projetos de IA?", back: "Retorno sobre o Investimento — métrica financeira que compara os ganhos de eficiência/receita com os custos de implementação."},
+            {modulo: 6, front: "O que é Governança de IA?", back: "Conjunto de políticas, controles e diretrizes para garantir uso ético, seguro e em conformidade de IA nas empresas."},
+            {modulo: 6, front: "O que é Shadow AI?", back: "Uso de ferramentas de IA por colaboradores sem autorização ou controle formal do departamento de TI/Segurança."},
+            {modulo: 6, front: "O que é AI-Ready Data?", back: "Dados organizados, limpos, seguros e acessíveis que podem ser utilizados eficientemente por modelos e agentes de IA."},
+            {modulo: 6, front: "Como calcular Custo de Token em Produção?", back: "Multiplicando o volume mensal de tokens de entrada e saída pelos respectivos preços por milhão fornecidos pelos provedores."},
+            {modulo: 6, front: "O que é Fine-Tuning vs. RAG no ambiente corporativo?", back: "RAG é ideal para busca de conhecimento factual atualizado; Fine-Tuning é ideal para ajustar tom, estilo e formato."},
+            {modulo: 6, front: "O que é LGPD / GDPR aplicado a IA?", back: "Legislação de proteção de dados que restringe o uso de dados pessoais sensíveis no treinamento ou input de modelos."},
+            {modulo: 6, front: "O que é Gestão de Mudança em IA?", back: "Processo de capacitar equipes, reduzir resistências e engajar colaboradores na adoção bem-sucedida de novas ferramentas."},
+
+            // Módulo 7
+            {modulo: 7, front: "Quais as 3 regras de ouro para Didática de Palco em IA?", back: "1. Simplifique sem vulgarizar; 2. Use analogias físicas para conceitos abstratos; 3. Foque no impacto prático imediato."},
+            {modulo: 7, front: "Como lidar com objeções céticas em palestras de IA?", back: "Validando a preocupação real (ex: segurança/empregos) e apresentando dados empíricos de aumento de produtividade."},
+            {modulo: 7, front: "O que é Alinhamento Ético em IA?", back: "Garantir que sistemas autônomos operem de acordo com valores humanos fundamentais e direitos civis."},
+            {modulo: 7, front: "O que é Propriedade Intelectual em Conteúdo Gerado por IA?", back: "Debate jurídico complexo sobre quem possui os direitos autorais de obras criadas com assistência de modelos generativos."},
+            {modulo: 7, front: "O que é Transparência (Explainable AI - XAI)?", back: "Capacidade de explicar como um modelo chegou a uma determinada decisão ou recomendação."},
+            {modulo: 7, front: "O que é Deepfake?", back: "Mídia sintética gerada por IA onde uma pessoa é substituída ou falsificada em vídeos e áudios com alto realismo."},
+            {modulo: 7, front: "Como estruturar uma apresentação executiva de IA?", back: "Problema atual → Solução com IA → Demonstração prática → Retorno Financeiro (ROI) → Próximos passos."},
+            {modulo: 7, front: "O que é Sustentabilidade em Datacenters de IA?", back: "Desafio energético global para alimentar o gigantesco consumo de eletricidade e refrigeração de clusters de IA."}
+        ];
+
+        // Base de Glossário (64+ termos cobrindo M0 a M7)
+        const glossaryData = [
+            // Mód 0
+            {termo: "Algoritmo", modulo: "M0", definicao: "Sequência finita de instruções lógicas para resolver um problema.", analogia: "Uma receita de bolo detalhada passo a passo."},
+            {termo: "API", modulo: "M0", definicao: "Interface de Programação de Aplicativos que permite sistemas conversarem entre si.", analogia: "O garçom que leva o pedido da mesa para a cozinha."},
+            {termo: "Cloud Computing", modulo: "M0", definicao: "Processamento e armazenamento de dados em servidores remotos na internet.", analogia: "Alugar um depósito gigante em vez de lotar sua garagem."},
+            {termo: "Criptografia", modulo: "M0", definicao: "Técnica para codificar mensagens garantindo sigilo e segurança.", analogia: "Um cofre forte com senha numérica complexa."},
+            {termo: "Dados Estruturados", modulo: "M0", definicao: "Informações organizadas em tabelas com linhas e colunas (ex: SQL).", analogia: "Uma planilha de Excel impecável."},
+            {termo: "Dados Não Estruturados", modulo: "M0", definicao: "Dados sem formato tabular pré-definido (textos, áudios, vídeos).", analogia: "Uma caixa cheia de recortes de jornais e fotos."},
+            {termo: "GIGO", modulo: "M0", definicao: "'Garbage In, Garbage Out' — entrada ruim gera saída ruim.", analogia: "Colocar ingredientes estragados em um prato refinado."},
+            {termo: "Lógica Booleana", modulo: "M0", definicao: "Álgebra baseada em verdadeiro ou falso (1 ou 0).", analogia: "Um interruptor de luz: ou está ligado ou desligado."},
+
+            // Mód 1
+            {termo: "Aprendizado Supervisionado", modulo: "M1", definicao: "Treinamento de IA usando exemplos rotulados por humanos.", analogia: "Um professor ensinando flashcards com gabarito para um aluno."},
+            {termo: "Deep Learning", modulo: "M1", definicao: "Subcampo de Machine Learning baseado em redes neurais profundas.", analogia: "Várias camadas ocultas processando características complexas."},
+            {termo: "Machine Learning", modulo: "M1", definicao: "Sistemas que aprendem padrões a partir de dados em vez de regras fixas.", analogia: "Aprender a andar de bicicleta tomando tombos e ajustando o equilíbrio."},
+            {termo: "Overfitting", modulo: "M1", definicao: "Quando a IA decora os dados de treino e falha com dados novos.", analogia: "O aluno que decora as respostas da prova antiga mas zera na prova nova."},
+            {termo: "Rede Neural Artificial", modulo: "M1", definicao: "Modelo computacional inspirado nos neurônios biológicos do cérebro.", analogia: "Uma teia de eletricidade interconectada passando sinais."},
+            {termo: "Teste de Turing", modulo: "M1", definicao: "Teste clássico para verificar se uma máquina simula conversa humana perfeita.", analogia: "Um chat cego onde você não sabe se conversa com um bot ou pessoa."},
+            {termo: "Underfitting", modulo: "M1", definicao: "Modelo simplório demais que não consegue aprender nem os dados de treino.", analogia: "Tentar estudar física quântica lendo apenas o título do livro."},
+            {termo: "Viés Algorítmico", modulo: "M1", definicao: "Preconceito sistêmico refletido nas decisões da IA devido a dados viciados.", analogia: "Um espelho torto que distorce a realidade refletida."},
+
+            // Mód 2
+            {termo: "Alucinação", modulo: "M2", definicao: "Quando o LLM inventa fatos com total convicção.", analogia: "Um palestrante carismático que inventa estatísticas na hora para não decepcionar."},
+            {termo: "Arquitetura Transformer", modulo: "M2", definicao: "Arquitetura base de LLMs fundamentada no mecanismo de atenção.", analogia: "Leitores velozes que olham a frase inteira entendendo o contexto simultâneo."},
+            {termo: "Fine-Tuning", modulo: "M2", definicao: "Ajuste fino de pesos de um modelo pré-treinado em dataset específico.", analogia: "Um médico generalista fazendo residência em cardiologia."},
+            {termo: "Janela de Contexto", modulo: "M2", definicao: "Limite máximo de tokens que o modelo consegue reter na memória de trabalho.", analogia: "A capacidade de memória de curto prazo de uma pessoa em uma mesa de reunião."},
+            {termo: "LLM (Large Language Model)", modulo: "M2", definicao: "Modelo estatístico gigante treinado para prever o próximo token textual.", analogia: "O corretor preditivo do celular hipervitaminado com internet inteira."},
+            {termo: "RLHF", modulo: "M2", definicao: "Aprendizado por reforço guiado por feedback de avaliadores humanos.", analogia: "Treinar um cão-guia dando petiscos quando acerta o comando."},
+            {termo: "Temperatura", modulo: "M2", definicao: "Parâmetro que define a criatividade e aleatoriedade na escolha de tokens.", analogia: "O nível de ousadia de um artista ao misturar tintas na tela."},
+            {termo: "Token", modulo: "M2", definicao: "Unidade fracionária de texto processada por modelos de linguagem.", analogia: "Pedaços de blocos de Lego que formam palavras e frases."},
+
+            // Mód 3
+            {termo: "Computação de Borda (Edge)", modulo: "M3", definicao: "Execução de IA diretamente no dispositivo local (smartphone, carro).", analogia: "Processar o GPS direto no painel do carro sem sinal de celular."},
+            {termo: "CPU", modulo: "M3", definicao: "Processador central focado em tarefas sequenciais e lógicas complexas.", analogia: "O maestro de uma orquestra regendo cada instrumento."},
+            {termo: "GPU", modulo: "M3", definicao: "Unidade de processamento gráfico com milhares de núcleos para cálculo paralelo.", analogia: "Um exército de pintores trabalhando em paralelo num mural gigante."},
+            {termo: "Latência", modulo: "M3", definicao: "Tempo de resposta entre o envio do prompt e a entrega do primeiro token.", analogia: "O atraso de uma ligação via satélite no telejornal."},
+            {termo: "Quantização", modulo: "M3", definicao: "Compactação de pesos de modelo reduzindo bits para economizar VRAM.", analogia: "Resumir uma enciclopédia em um pocket book sem perder a essência."},
+            {termo: "Throughput", modulo: "M3", definicao: "Volume total de tokens processados por segundo pelo sistema.", analogia: "A vazão de água em litros por minuto em uma tubulação industrial."},
+            {termo: "TPU", modulo: "M3", definicao: "Processador desenvolvido pelo Google especificamente para tensores de IA.", analogia: "Um motor de F1 construído apenas para corridas de velocidade pura."},
+            {termo: "VRAM", modulo: "M3", definicao: "Memória de vídeo dedicada na placa gráfica para carregar o modelo de IA.", analogia: "A mesa de trabalho onde o arquiteto abre todas as plantas simultâneas."},
+
+            // Mód 4
+            {termo: "Chain-of-Thought (CoT)", modulo: "M4", definicao: "Instrução para o modelo detalhar o raciocínio passo a passo.", analogia: "Pedir para o aluno mostrar os cálculos na prova de matemática."},
+            {termo: "Engenharia de Prompt", modulo: "M4", definicao: "Técnica de estruturar comandos claros e contextuais para IAs.", analogia: "Dar o briefing perfeito para um redator talentoso."},
+            {termo: "Few-Shot Prompting", modulo: "M4", definicao: "Fornecer exemplos resolvidos no prompt antes da tarefa real.", analogia: "Mostrar modelos de petições anteriores para o advogado júnior."},
+            {termo: "PCTRF", modulo: "M4", definicao: "Framework de 5 pilares: Persona, Contexto, Tarefa, Restrições e Formato.", analogia: "A ficha de montagem de um móvel planejando cada etapa."},
+            {termo: "Prompt Injection", modulo: "M4", definicao: "Ataque cibernético onde inputs maliciosos burlam regras do sistema.", analogia: "Um invasor disfarçado que convence o segurança a abrir o portão principal."},
+            {termo: "RAG", modulo: "M4", definicao: "Geração Aumentada por Recuperação: busca documentos externos para fundamentar respostas.", analogia: "Consultar manuais da empresa na estante antes de responder ao cliente."},
+            {termo: "System Prompt", modulo: "M4", definicao: "Instrução de diretrizes raiz que molda o comportamento invariável do LLM.", analogia: "O manual de conduta e crachá de um atendente de banco."},
+            {termo: "Zero-Shot Prompting", modulo: "M4", definicao: "Solicitar uma tarefa ao modelo sem fornecer nenhum exemplo prévio.", analogia: "Dar uma ordem direta a um especialista sem contexto anterior."},
+
+            // Mód 5
+            {termo: "Agente de IA", modulo: "M5", definicao: "Sistema autônomo baseado em LLM capaz de planejar e usar ferramentas.", analogia: "Um assistente executivo que recebe uma meta e executa várias tarefas sozinho."},
+            {termo: "Banco Vetorial", modulo: "M5", definicao: "Banco de dados otimizado para busca de similaridade semântica por vetores.", analogia: "Um fichário gigante organizado por significado e cheiro das palavras."},
+            {termo: "Embeddings", modulo: "M5", definicao: "Vetores numéricos que representam o significado conceitual de palavras.", analogia: "Coordenadas GPS de conceitos em um mapa conceitual multidimensional."},
+            {termo: "Function Calling", modulo: "M5", definicao: "Capacidade da IA de gerar chamadas estruturadas para APIs e softwares externos.", analogia: "A IA discando o telefone e preenchendo o sistema do financeiro automaticamente."},
+            {termo: "LangChain", modulo: "M5", definicao: "Framework de desenvolvimento para encadear LLMs, agentes e bases de dados.", analogia: "Um kit de peças Lego técnicas para montar sistemas de IA."},
+            {termo: "Multi-Agent System", modulo: "M5", definicao: "Rede de agentes de IA especializados que cooperam em tarefas complexas.", analogia: "Uma agência de publicidade com redator, designer e gestor trabalhando em equipe."},
+            {termo: "ReAct Pattern", modulo: "M5", definicao: "Loop de execução: Raciocinar (Reason) -> Agir (Act) -> Observar (Observe).", analogia: "O detetive investigando uma pista, testando uma hipótese e olhando o resultado."},
+            {termo: "Busca Semântica", modulo: "M5", definicao: "Busca por intenção conceitual em vez de palavras exatas.", analogia: "Procurar por 'roupa de frio' e achar casacos e blusas de lã."},
+
+            // Mód 6
+            {termo: "AI-Ready Data", modulo: "M6", definicao: "Dados limpos, estruturados e seguros prontos para consumo por IAs corporativas.", analogia: "Ingredientes higienizados e picados na bancada do chef de cozinha."},
+            {termo: "Custo de Token", modulo: "M6", definicao: "Métrica de cobrança baseada no volume de milhão de tokens consumidos.", analogia: "Cobrança de conta de luz baseada nos quilowatts-hora consumidos."},
+            {termo: "Governança de IA", modulo: "M6", definicao: "Políticas e marcos de controle para uso ético e seguro de IA na empresa.", analogia: "O comitê de compliance e auditoria interna de uma corporação."},
+            {termo: "Gestão de Mudança", modulo: "M6", definicao: "Estratégia para preparar colaboradores na adoção de novas tecnologias.", analogia: "Workshops de treinamento e acolhimento ao implantar um novo ERP."},
+            {termo: "ROI Corporativo", modulo: "M6", definicao: "Retorno sobre o investimento financeiro medido em ganho de produtividade.", analogia: "Investir em maquinário que dobra a produção e reduz custos pela metade."},
+            {termo: "Shadow AI", modulo: "M6", definicao: "Uso clandestino de ferramentas de IA por funcionários sem aval da TI.", analogia: "Funcionários trazendo laptops pessoais para burlar a rede da empresa."},
+            {termo: "Fine-Tuning vs RAG", modulo: "M6", definicao: "RAG busca fatos externos atualizados; Fine-Tuning ajusta tom e especialização.", analogia: "RAG é consultar a lei vigente; Fine-Tuning é falar com sotaque jurídico impecável."},
+            {termo: "LGPD e Privacidade", modulo: "M6", definicao: "Proteção de dados pessoais sensíveis impedindo vazamentos em modelos de IA.", analogia: "O sigilo bancário e médico inviolável por lei."},
+
+            // Mód 7
+            {termo: "Alinhamento Ético", modulo: "M7", definicao: "Garantir que sistemas autônomos respeitem valores e direitos humanos.", analogia: "As leis da robótica de Isaac Asimov aplicadas no mundo real."},
+            {termo: "Deepfake", modulo: "M7", definicao: "Mídia sintética manipulada por IA para falsificar rostos e vozes.", analogia: "Uma máscara hiper-realista e dublagem perfeita em um vídeo falso."},
+            {termo: "Didática de Palco", modulo: "M7", definicao: "Arte de explicar conceitos complexos de IA de forma magnética e simples.", analogia: "Um TED Talk inspirador que prende a atenção da plateia inteira."},
+            {termo: "Explainable AI (XAI)", modulo: "M7", definicao: "IA transparente cujas decisões podem ser auditadas e explicadas por humanos.", analogia: "O laudo médico detalhado explicando por que o remédio foi receitado."},
+            {termo: "Mitigação de Riscos", modulo: "M7", definicao: "Ações preventivas para neutralizar falhas, vieses e vazamentos de IA.", analogia: "Construir pilares anti-terremoto antes de inaugurar o arranha-céu."},
+            {termo: "Propriedade Intelectual", modulo: "M7", definicao: "Direitos autorais sobre criações geradas por inteligência artificial.", analogia: "Quem é o dono da tela: quem comprou o pincel inteligente ou quem programou?"},
+            {termo: "Sustentabilidade em IA", modulo: "M7", definicao: "Desafio de eficiência energética para alimentar data centers massivos.", analogia: "Usar energia solar e resfriamento inteligente em servidores gigantescos."},
+            {termo: "Visão Executiva", modulo: "M7", definicao: "Capacidade de liderar a transformação digital conectando IA aos objetivos de negócio.", analogia: "O CEO traçando a rota estratégica para o navio corporativo navegar no futuro."}
+        ];
+
+        // Safe Storage Helpers
+        function safeGet(key, fallback) {
+            try {
+                const item = localStorage.getItem(key);
+                return item ? JSON.parse(item) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSet(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderModulesAccordion();
+            renderCurrentLesson();
+            updateGlobalProgress();
+            initLab(activeLabId);
+            renderFlashcards();
+            initSimulado();
+            renderGlossary();
+        });
+
+        // Toggle Mobile Sidebar
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+        }
+
+        // Troca de Abas
+        function switchTab(tabName) {
+            activeTab = tabName;
+            const tabs = ['aulas', 'labs', 'flashcards', 'simulado', 'glossario'];
+            tabs.forEach(t => {
+                const content = document.getElementById(`tab-content-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const mobBtn = document.getElementById(`mob-tab-btn-${t}`);
+                
+                if (t === tabName) {
+                    content.classList.remove('hidden');
+                    if (btn) {
+                        btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm";
+                    }
+                    if (mobBtn) {
+                        mobBtn.className = "px-2.5 py-1.5 font-bold text-[var(--primary)] border-b-2 border-[var(--primary)]";
+                    }
+                } else {
+                    content.classList.add('hidden');
+                    if (btn) {
+                        btn.className = "px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+                    }
+                    if (mobBtn) {
+                        mobBtn.className = "px-2.5 py-1.5 font-medium text-[var(--muted-foreground)] border-b-2 border-transparent";
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Acordeão e Sidebar
+        const modConfigs = [
+            {num: 0, titulo: "Módulo 0 — Nivelamento Zero"},
+            {num: 1, titulo: "Módulo 1 — Fundamentos da IA"},
+            {num: 2, titulo: "Módulo 2 — LLMs Modernas"},
+            {num: 3, titulo: "Módulo 3 — Hardware & Infra"},
+            {num: 4, titulo: "Módulo 4 — Engenharia de Prompt"},
+            {num: 5, titulo: "Módulo 5 — Agentes & RAG"},
+            {num: 6, titulo: "Módulo 6 — Corporativo & Negócios"},
+            {num: 7, titulo: "Módulo 7 — Palco & Ética"}
+        ];
+
+        function renderModulesAccordion() {
+            const container = document.getElementById('modules-accordion');
+            container.innerHTML = '';
+            const query = (sidebarSearchQuery || '').trim().toLowerCase();
+            let renderedCount = 0;
+
+            modConfigs.forEach(m => {
+                const allModLessons = lessonsData.filter(l => l.modulo === m.num);
+                const completedCount = allModLessons.filter(l => completedLessons[l.id]).length;
+                const modLessons = query
+                    ? allModLessons.filter(l => l.titulo.toLowerCase().includes(query) || l.id.toLowerCase().includes(query))
+                    : allModLessons;
+
+                if (query && modLessons.length === 0) return;
+                renderedCount++;
+                const isCollapsed = query ? false : (collapsedModules[m.num] === true);
+
+                const modDiv = document.createElement('div');
+                modDiv.className = "rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden";
+
+                modDiv.innerHTML = `
+                    <button type="button" onclick="toggleModuleCollapse(${m.num})" class="w-full flex items-center justify-between p-3 text-left cursor-pointer hover:bg-[var(--secondary)]/50 transition-colors" aria-expanded="${!isCollapsed}">
+                        <div class="flex items-center space-x-2 min-w-0 pr-2">
+                            <span class="text-xs inline-block transition-transform duration-200 shrink-0 ${isCollapsed ? '' : 'rotate-90'}">▶</span>
+                            <span class="text-xs font-bold text-[var(--foreground)] truncate">${m.titulo}</span>
+                        </div>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] shrink-0">${completedCount}/${allModLessons.length}</span>
+                    </button>
+                    <div id="mod-lessons-${m.num}" class="${isCollapsed ? 'hidden' : 'block'} border-t border-[var(--border)] p-1.5 space-y-1 bg-[var(--card)]">
+                        ${modLessons.map(l => {
+                            const isSelected = l.id === currentLessonId;
+                            const isDone = completedLessons[l.id];
+                            return `
+                                <button type="button" onclick="selectLesson('${l.id}')" class="w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-center justify-between transition-all ${isSelected ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold shadow-sm' : 'text-[var(--foreground)] hover:bg-[var(--secondary)]'}">
+                                    <span class="truncate pr-2">Aula ${l.id} — ${l.titulo}</span>
+                                    <span class="shrink-0 text-xs">${isDone ? '✓' : ''}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                container.appendChild(modDiv);
+            });
+
+            if (renderedCount === 0) {
+                container.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] text-center py-6">Nenhuma aula encontrada para esta busca.</p>';
+            }
+        }
+
+        function toggleModuleCollapse(modNum) {
+            collapsedModules[modNum] = !collapsedModules[modNum];
+            safeSet("ia_collapsed_modules", collapsedModules);
+            renderModulesAccordion();
+        }
+
+        function collapseAllModules() {
+            modConfigs.forEach(m => { collapsedModules[m.num] = true; });
+            safeSet("ia_collapsed_modules", collapsedModules);
+            renderModulesAccordion();
+        }
+
+        function expandAllModules() {
+            modConfigs.forEach(m => { collapsedModules[m.num] = false; });
+            safeSet("ia_collapsed_modules", collapsedModules);
+            renderModulesAccordion();
+        }
+
+        function handleSidebarSearch() {
+            sidebarSearchQuery = document.getElementById('sidebar-search').value.toLowerCase();
+            if (!sidebarSearchQuery) {
+                renderModulesAccordion();
+                return;
+            }
+
+            modConfigs.forEach(m => {
+                const modLessons = lessonsData.filter(l => l.modulo === m.num);
+                const hasMatch = modLessons.some(l => l.titulo.toLowerCase().includes(sidebarSearchQuery) || l.id.includes(sidebarSearchQuery));
+                if (hasMatch) {
+                    collapsedModules[m.num] = false;
+                }
+            });
+            renderModulesAccordion();
+        }
+
+        function selectLesson(lessonId) {
+            currentLessonId = lessonId;
+            const lesson = lessonsData.find(l => l.id === lessonId);
+            if (lesson) {
+                collapsedModules[lesson.modulo] = false;
+                safeSet("ia_collapsed_modules", collapsedModules);
+            }
+            renderModulesAccordion();
+            renderCurrentLesson();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.innerWidth < 768) {
+                toggleMobileSidebar();
+            }
+        }
+
+        function renderCurrentLesson() {
+            const lesson = lessonsData.find(l => l.id === currentLessonId);
+            if (!lesson) return;
+
+            document.getElementById('lesson-badge-mod').innerText = `M${lesson.modulo}`;
+            document.getElementById('lesson-breadcrumb').innerText = `${lesson.moduloTitulo} > Aula ${lesson.id}`;
+            document.getElementById('lesson-title').innerText = `Aula ${lesson.id} — ${lesson.titulo}`;
+            
+            document.getElementById('lesson-explicacao').innerHTML = lesson.explicacao || '<p class="text-xs text-[var(--muted-foreground)]">Conteúdo em elaboração.</p>';
+            document.getElementById('lesson-analogia').innerHTML = lesson.analogia || '<p class="text-xs text-[var(--muted-foreground)]">Analogia em elaboração.</p>';
+            document.getElementById('lesson-mitos').innerHTML = lesson.mitos || '<p class="text-xs text-[var(--muted-foreground)]">Mitos em elaboração.</p>';
+            document.getElementById('lesson-pontos').innerHTML = lesson.pontosChave || '<p class="text-xs text-[var(--muted-foreground)]">Pontos-chave em elaboração.</p>';
+
+            const btnComplete = document.getElementById('btn-complete-lesson');
+            if (completedLessons[lesson.id]) {
+                btnComplete.className = "px-3 py-1.5 rounded-lg bg-[var(--success)]/20 text-[var(--success)] border border-[var(--success)] text-xs font-bold transition-all";
+                btnComplete.innerText = "Concluída ✓";
+            } else {
+                btnComplete.className = "px-3 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold transition-all";
+                btnComplete.innerText = "Marcar como Concluída";
+            }
+
+            renderLessonQuiz(lesson);
+        }
+
+        function toggleLessonComplete() {
+            completedLessons[currentLessonId] = !completedLessons[currentLessonId];
+            safeSet("ia_completed_lessons", completedLessons);
+            renderModulesAccordion();
+            renderCurrentLesson();
+            updateGlobalProgress();
+        }
+
+        function navigateLesson(direction) {
+            const idx = lessonsData.findIndex(l => l.id === currentLessonId);
+            const newIdx = idx + direction;
+            if (newIdx >= 0 && newIdx < lessonsData.length) {
+                selectLesson(lessonsData[newIdx].id);
+            }
+        }
+
+        function updateGlobalProgress() {
+            const total = lessonsData.length;
+            const completed = Object.values(completedLessons).filter(Boolean).length;
+            const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('global-progress-text').innerText = `${completed} / ${total} (${pct}%)`;
+            document.getElementById('global-progress-bar').style.width = `${pct}%`;
+        }
+
+        function resetAllProgress() {
+            if (confirm("Tem certeza que deseja zerar todo o seu progresso de estudos?")) {
+                completedLessons = {};
+                masteredFlashcards = {};
+                safeSet("ia_completed_lessons", {});
+                safeSet("ia_mastered_flashcards", {});
+                renderModulesAccordion();
+                renderCurrentLesson();
+                updateGlobalProgress();
+                renderFlashcards();
+            }
+        }
+
+        function renderLessonQuiz(lesson) {
+            const q = lesson.quiz;
+            const perguntaEl = document.getElementById('lesson-quiz-pergunta');
+            const altsEl = document.getElementById('lesson-quiz-alternativas');
+            const feedbackEl = document.getElementById('lesson-quiz-feedback');
+
+            feedbackEl.classList.add('hidden');
+
+            if (!q || !q.pergunta) {
+                perguntaEl.innerText = "Nenhum quiz cadastrado para esta aula.";
+                altsEl.innerHTML = "";
+                return;
+            }
+
+            perguntaEl.innerText = q.pergunta;
+            altsEl.innerHTML = q.alternativas.map(alt => `
+                <button onclick="checkLessonQuiz('${alt.letra}', '${q.gabarito}', '${q.justificativa.replace(/'/g, "\\'")}')" class="w-full text-left p-3 rounded-xl border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] text-xs text-[var(--foreground)] transition-all flex items-start space-x-2">
+                    <strong class="font-bold text-[var(--primary)]">${alt.letra})</strong>
+                    <span>${alt.texto}</span>
+                </button>
+            `).join('');
+        }
+
+        function checkLessonQuiz(selected, gabarito, justificativa) {
+            const feedbackEl = document.getElementById('lesson-quiz-feedback');
+            feedbackEl.classList.remove('hidden');
+            if (selected === gabarito) {
+                feedbackEl.className = "p-3 rounded-lg text-xs font-semibold bg-[var(--success)]/20 border border-[var(--success)] text-[var(--success)]";
+                feedbackEl.innerHTML = `<strong>Resposta Correta! 🎉</strong> ${justificativa}`;
+            } else {
+                feedbackEl.className = "p-3 rounded-lg text-xs font-semibold bg-[var(--error)]/20 border border-[var(--error)] text-[var(--error)]";
+                feedbackEl.innerHTML = `<strong>Incorreto.</strong> O gabarito é a alternativa <strong>${gabarito}</strong>. ${justificativa}`;
+            }
+        }
+
+        // Labs (8 Laboratórios)
+        function switchLab(labId) {
+            activeLabId = labId;
+            for (let i = 1; i <= 8; i++) {
+                const btn = document.getElementById(`lab-btn-${i}`);
+                if (i === labId) {
+                    btn.className = "p-3 rounded-xl border border-[var(--primary)] bg-[var(--primary)]/10 text-xs font-bold text-left text-[var(--foreground)] shadow-sm transition-all";
+                } else {
+                    btn.className = "p-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-left hover:border-[var(--primary)] transition-all text-[var(--foreground)]";
+                }
+            }
+            initLab(labId);
+        }
+
+        function initLab(labId) {
+            const container = document.getElementById('lab-container');
+            container.innerHTML = '';
+
+            if (labId === 1) {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-[var(--foreground)]">Lab 1: Software Tradicional vs. IA</h3>
+                        <p class="text-xs text-[var(--muted-foreground)]">Compare como um software tradicional (regras hardcoded) difere de um modelo de IA (aprendizado estatístico a partir de dados).</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
+                                <h4 class="text-xs font-bold text-[var(--primary)]">Software Tradicional</h4>
+                                <p class="text-xs text-[var(--foreground)]">Regras + Dados → Computador → Resposta</p>
+                                <input type="number" id="lab1-input" placeholder="Digite uma idade..." oninput="runLab1()" class="w-full px-3 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs">
+                                <div id="lab1-res-trad" class="text-xs font-mono font-bold text-[var(--foreground)]">Resultado: Informe a idade.</div>
+                            </div>
+                            <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2">
+                                <h4 class="text-xs font-bold text-[var(--success)]">Modelo de IA (Estatístico)</h4>
+                                <p class="text-xs text-[var(--foreground)]">Dados + Respostas → Computador → Regras (Modelo)</p>
+                                <p class="text-xs text-[var(--muted-foreground)]">A IA aprendeu que acima de 18 anos a probabilidade de ser adulto é de 98% com base em 1 milhão de exemplos.</p>
+                                <div id="lab1-res-ia" class="text-xs font-mono font-bold text-[var(--foreground)]">Probabilidade de Cliente Ativo: --</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (labId === 2) {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-[var(--foreground)]">Lab 2: Neurônio Artificial (Perceptron)</h3>
+                        <p class="text-xs text-[var(--muted-foreground)]">Ajuste os pesos sinápticos e o limiar (bias) para ver o neurônio decidir se ativa ou não.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold">Entrada X1: <span id="lab2-val-x1">1</span></label>
+                                <input type="range" min="0" max="1" step="1" value="1" oninput="document.getElementById('lab2-val-x1').innerText=this.value; runLab2()" class="w-full">
+                                <label class="text-xs font-bold">Peso W1: <span id="lab2-val-w1">0.5</span></label>
+                                <input type="range" min="-1" max="1" step="0.1" value="0.5" oninput="document.getElementById('lab2-val-w1').innerText=this.value; runLab2()" class="w-full">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold">Entrada X2: <span id="lab2-val-x2">0</span></label>
+                                <input type="range" min="0" max="1" step="1" value="0" oninput="document.getElementById('lab2-val-x2').innerText=this.value; runLab2()" class="w-full">
+                                <label class="text-xs font-bold">Peso W2: <span id="lab2-val-w2">0.5</span></label>
+                                <input type="range" min="-1" max="1" step="0.1" value="0.5" oninput="document.getElementById('lab2-val-w2').innerText=this.value; runLab2()" class="w-full">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold">Limiar (Bias): <span id="lab2-val-bias">0.2</span></label>
+                                <input type="range" min="-1" max="1" step="0.1" value="0.2" oninput="document.getElementById('lab2-val-bias').innerText=this.value; runLab2()" class="w-full">
+                                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-center">
+                                    <span class="text-xs uppercase font-bold text-[var(--muted-foreground)]">Saída do Neurônio</span>
+                                    <div id="lab2-output" class="text-sm font-extrabold text-[var(--success)] mt-1">ATIVADO (1)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                runLab2();
+            } else if (labId === 3) {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-[var(--foreground)]">Lab 3: Overfitting vs. Underfitting</h3>
+                        <p class="text-xs text-[var(--muted-foreground)]">Escolha a complexidade do modelo para observar o comportamento de ajuste aos pontos de treino.</p>
+                        <div class="flex space-x-2">
+                            <button onclick="setLab3Model('under')" class="px-3 py-1 rounded bg-[var(--secondary)] text-xs font-bold">Underfitting (Linear)</button>
+                            <button onclick="setLab3Model('ideal')" class="px-3 py-1 rounded bg-[var(--primary)] text-xs font-bold text-[var(--primary-foreground)]">Equilibrado (Ideal)</button>
+                            <button onclick="setLab3Model('over')" class="px-3 py-1 rounded bg-[var(--error)] text-xs font-bold text-[var(--primary-foreground)]">Overfitting (Complexo)</button>
+                        </div>
+                        <div id="lab3-desc" class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed">
+                            <strong>Modelo Equilibrado (Ideal):</strong> Captura a tendência geral dos dados sem decorar ruídos, generalizando perfeitamente para novos dados.
+                        </div>
+                    </div>
+                `;
+            } else if (labId === 4) {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-[var(--foreground)]">Lab 4: Hierarquia da IA</h3>
+                        <p class="text-xs text-[var(--muted-foreground)]">Clique em cada camada para entender como a Inteligência Artificial se divide em subcampos.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                            <button onclick="showLab4Info('ai')" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-bold text-left hover:border-[var(--primary)]">1. Inteligência Artificial (Guarda-chuva)</button>
+                            <button onclick="showLab4Info('ml')" class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-bold text-left hover:border-[var(--primary)]">2. Machine Learning (Estatística)</button>
+                            <button onclick="showLab4Info('dl')" class="p-3 rounded-xl border border-[var(--content)] bg-[var(--content)] text-xs font-bold text-left hover:border-[var(--primary)]">3. Deep Learning (Redes Profundas)</button>
+                            <button onclick="showLab4Info('gen')" class="p-3 rounded-xl border border-[var(--content)] bg-[var(--content)] text-xs font-bold text-left hover:border-[var(--primary)]">4. IA Generativa (LLMs & Agentes)</button>
+                        </div>
+                        <div id="lab4-info" class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs leading-relaxed">
+                            Selecione uma camada acima para ver os detalhes conceituais e aplicações práticas.
+                        </div>
+                    </div>
+                `;
+                showLab4Info('ai');
+            } else if (labId === 5) {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-[var(--foreground)]">Lab 5: Tokenizador Visual & Simulador de Temperatura</h3>
+                        <p class="text-xs text-[var(--muted-foreground)]">Digite qualquer frase para ver os tokens aproximados e teste o controle de temperatura no Softmax.</p>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold">Digite um texto para tokenizar:</label>
+                            <input type="text" id="lab5-input" value="A inteligência artificial transforma o mundo corporativo!" oninput="runLab5Tokens()" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+                            <div id="lab5-tokens-output" class="flex flex-wrap gap-1 p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] min-h-[50px] items-center"></div>
+                            <div class="text-xs font-mono text-[var(--muted-foreground)]" id="lab5-stats">Contagem: --</div>
+                        </div>
+                        <div class="pt-4 border-t border-[var(--border)] space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-bold">Temperatura do LLM (<span id="lab5-temp-val">0.7</span>):</label>
+                                <span class="text-xs text-[var(--muted-foreground)]">0.0 = Determinístico | 1.5 = Altamente Criativo</span>
+                            </div>
+                            <input type="range" id="lab5-temp-slider" min="0" max="1.5" step="0.1" value="0.7" oninput="runLab5Temp()" class="w-full">
+                            <p class="text-xs text-[var(--muted-foreground)]">Contexto de entrada: <code class="text-[var(--primary)] font-mono">"O céu hoje está muito..."</code></p>
+                            <div id="lab5-softmax-output" class="space-y-2"></div>
+                        </div>
+                    </div>
+                `;
+                runLab5Tokens();
+                runLab5Temp();
+            } else if (labId === 6) {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-[var(--foreground)]">Lab 6: Calculadora de VRAM & Quantização Local</h3>
+                        <p class="text-xs text-[var(--muted-foreground)]">Estime a memória VRAM necessária para rodar modelos open-source localmente com diferentes níveis de quantização.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold">Tamanho do Modelo (Parâmetros):</label>
+                                <select id="lab6-size" onchange="runLab6()" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+                                    <option value="3">3 Bilhões (3B)</option>
+                                    <option value="8" selected>8 Bilhões (8B - ex: Llama 3)</option>
+                                    <option value="14">14 Bilhões (14B)</option>
+                                    <option value="32">32 Bilhões (32B)</option>
+                                    <option value="70">70 Bilhões (70B)</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold">Precisão (Quantização):</label>
+                                <select id="lab6-prec" onchange="runLab6()" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+                                    <option value="16">FP16 (16-bit / 2 bytes por param)</option>
+                                    <option value="8">INT8 (8-bit / 1 byte por param)</option>
+                                    <option value="4" selected>Q4 (4-bit / 0.5 bytes por param)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold">VRAM Estimada para Pesos:</span>
+                                <span id="lab6-vram" class="text-base font-extrabold text-[var(--primary)]">-- GB</span>
+                            </div>
+                            <p class="text-xs text-[var(--muted-foreground)]">+ 20% de margem recomendada para KV-Cache e contexto em tempo de execução.</p>
+                            <div class="space-y-1 pt-2 border-t border-[var(--border)]">
+                                <span class="text-xs font-bold text-[var(--foreground)]">Hardware Compatível Recomendado:</span>
+                                <div id="lab6-compat" class="text-xs font-mono text-[var(--success)]">--</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                runLab6();
+            } else if (labId === 7) {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-[var(--foreground)]">Lab 7: Construtor Interativo de Prompt (5 Pilares PCTRF)</h3>
+                        <p class="text-xs text-[var(--muted-foreground)]">Monte prompts corporativos infalíveis combinando Persona, Contexto, Tarefa, Restrições e Formato.</p>
+                        <div class="flex space-x-2">
+                            <button onclick="setPromptPreset('comercial')" class="px-3 py-1 rounded bg-[var(--secondary)] text-xs font-bold">Preset: Proposta Comercial</button>
+                            <button onclick="setPromptPreset('contrato')" class="px-3 py-1 rounded bg-[var(--secondary)] text-xs font-bold">Preset: Análise de Contrato</button>
+                            <button onclick="setPromptPreset('palestra')" class="px-3 py-1 rounded bg-[var(--secondary)] text-xs font-bold">Preset: Roteiro de Palestra</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="space-y-1">
+                                <label class="text-xs font-bold">1. Persona (Quem é a IA?):</label>
+                                <input type="text" id="p-persona" value="Especialista Sênior em Estratégia de IA" oninput="buildPrompt()" class="w-full px-3 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-xs font-bold">2. Contexto (Qual a situação?):</label>
+                                <input type="text" id="p-contexto" value="Empresa tradicional de varejo buscando migrar para automação." oninput="buildPrompt()" class="w-full px-3 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-xs font-bold">3. Tarefa (O que deve fazer?):</label>
+                                <input type="text" id="p-tarefa" value="Criar um plano executivo de adoção de agentes de IA." oninput="buildPrompt()" class="w-full px-3 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-xs font-bold">4. Restrições (O que evitar?):</label>
+                                <input type="text" id="p-restricoes" value="Sem jargões excessivos, focar em ROI em até 6 meses." oninput="buildPrompt()" class="w-full px-3 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold">5. Formato de Saída:</label>
+                            <input type="text" id="p-formato" value="Tabela executiva com 3 fases principais e métricas de sucesso." oninput="buildPrompt()" class="w-full px-3 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs">
+                        </div>
+                        <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-[var(--primary)]">Prompt Estruturado Final:</span>
+                                <span id="prompt-strength" class="text-xs font-mono font-bold text-[var(--success)]">Força: 5/5 Pilares</span>
+                            </div>
+                            <pre id="prompt-result" class="p-3 rounded bg-[var(--background)] text-xs font-mono text-[var(--foreground)] whitespace-pre-wrap overflow-x-auto"></pre>
+                            <button onclick="copyPromptText()" class="px-4 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shadow-sm">Copiar Prompt</button>
+                        </div>
+                    </div>
+                `;
+                buildPrompt();
+            } else if (labId === 8) {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-[var(--foreground)]">Lab 8: Calculadora de Custo de API & ROI Corporativo</h3>
+                        <p class="text-xs text-[var(--muted-foreground)]">Simule o custo operacional de tokens de LLM e calcule o retorno financeiro (ROI) de automações na empresa.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold">Execuções / Mês: <span id="lab8-exec">5000</span></label>
+                                <input type="range" id="lab8-exec-slider" min="500" max="50000" step="500" value="5000" oninput="document.getElementById('lab8-exec').innerText=this.value; runLab8()" class="w-full">
+                                <label class="text-xs font-bold">Horas Salvas/Mês: <span id="lab8-horas">160</span></label>
+                                <input type="range" id="lab8-horas-slider" min="20" max="1000" step="10" value="160" oninput="document.getElementById('lab8-horas').innerText=this.value; runLab8()" class="w-full">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold">Custo Hora Colaborador (R$): <span id="lab8-custohora">75</span></label>
+                                <input type="range" id="lab8-ch-slider" min="30" max="300" step="5" value="75" oninput="document.getElementById('lab8-custohora').innerText=this.value; runLab8()" class="w-full">
+                                <label class="text-xs font-bold">Tier do Modelo:</label>
+                                <select id="lab8-tier" onchange="runLab8()" class="w-full px-2 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs">
+                                    <option value="flash">Econômico / Flash (US$ 0.15 / 1M tokens)</option>
+                                    <option value="mid" selected>Intermediário (US$ 1.50 / 1M tokens)</option>
+                                    <option value="frontier">Fronteira / Avançado (US$ 10.00 / 1M tokens)</option>
+                                </select>
+                            </div>
+                            <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2 flex flex-col justify-center">
+                                <span class="text-xs uppercase font-bold text-[var(--muted-foreground)]">Custo API Mensal</span>
+                                <div id="lab8-res-custo" class="text-sm font-bold text-[var(--error)]">R$ --</div>
+                                <span class="text-xs uppercase font-bold text-[var(--muted-foreground)] pt-2">Economia Bruta Mensal</span>
+                                <div id="lab8-res-econ" class="text-sm font-bold text-[var(--success)]">R$ --</div>
+                                <span class="text-xs uppercase font-bold text-[var(--muted-foreground)] pt-2">ROI Estimado</span>
+                                <div id="lab8-res-roi" class="text-base font-extrabold text-[var(--primary)]">-- %</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                runLab8();
+            }
+        }
+
+        function runLab1() {
+            const val = document.getElementById('lab1-input').value;
+            const resTrad = document.getElementById('lab1-res-trad');
+            const resIa = document.getElementById('lab1-res-ia');
+            if (!val) {
+                resTrad.innerText = "Resultado: Informe a idade.";
+                resIa.innerText = "Probabilidade de Cliente Ativo: --";
+                return;
+            }
+            const idade = parseInt(val);
+            if (idade >= 18) {
+                resTrad.innerText = "Resultado: 'Adulto' (Regra if idade >= 18)";
+                resIa.innerText = "Probabilidade de Cliente Ativo: 94.2% (Perfil corporativo padrão)";
+            } else {
+                resTrad.innerText = "Resultado: 'Menor de idade' (Regra else)";
+                resIa.innerText = "Probabilidade de Cliente Ativo: 12.5% (Restrição de compliance)";
+            }
+        }
+
+        function runLab2() {
+            const x1 = parseFloat(document.getElementById('lab2-val-x1').value);
+            const w1 = parseFloat(document.getElementById('lab2-val-w1').value);
+            const x2 = parseFloat(document.getElementById('lab2-val-x2').value);
+            const w2 = parseFloat(document.getElementById('lab2-val-w2').value);
+            const bias = parseFloat(document.getElementById('lab2-val-bias').value);
+
+            const soma = (x1 * w1) + (x2 * w2) + bias;
+            const outEl = document.getElementById('lab2-output');
+            if (soma > 0) {
+                outEl.className = "text-sm font-extrabold text-[var(--success)] mt-1";
+                outEl.innerText = `ATIVADO (1) [Soma: ${soma.toFixed(2)}]`;
+            } else {
+                outEl.className = "text-sm font-extrabold text-[var(--error)] mt-1";
+                outEl.innerText = `INATIVO (0) [Soma: ${soma.toFixed(2)}]`;
+            }
+        }
+
+        function setLab3Model(type) {
+            const desc = document.getElementById('lab3-desc');
+            if (type === 'under') {
+                desc.innerHTML = `<strong>Underfitting (Modelo Simplório):</strong> O modelo é linear demais e não consegue capturar a curva real dos dados, gerando alta taxa de erro tanto no treino quanto no teste.`;
+            } else if (type === 'ideal') {
+                desc.innerHTML = `<strong>Modelo Equilibrado (Ideal):</strong> Captura perfeitamente a tendência geral dos dados sem decorar ruídos, generalizando com excelência para novos cenários.`;
+            } else {
+                desc.innerHTML = `<strong>Overfitting (Sobreajuste):</strong> O modelo é complexo demais e decora exatamente cada ponto de ruído do treino. Quando recebe dados novos, falha terrivelmente.`;
+            }
+        }
+
+        function showLab4Info(type) {
+            const info = document.getElementById('lab4-info');
+            if (type === 'ai') {
+                info.innerHTML = `<strong>1. Inteligência Artificial (O Guarda-chuva):</strong> Qualquer técnica que permita a computadores imitar inteligência humana (regras lógicas, árvores de decisão, sistemas especialistas).`;
+            } else if (type === 'ml') {
+                info.innerHTML = `<strong>2. Machine Learning:</strong> Subcampo onde o computador aprende regras estatísticas diretamente a partir de dados históricos, sem programação explícita.`;
+            } else if (type === 'dl') {
+                info.innerHTML = `<strong>3. Deep Learning:</strong> Redes neurais artificiais profundas com múltiplas camadas ocultas capazes de extrair feições complexas de áudio, imagem e texto.`;
+            } else if (type === 'gen') {
+                info.innerHTML = `<strong>4. IA Generativa & Agentes:</strong> Modelos fundacionais (LLMs) capazes de criar conteúdo inédito, raciocinar e executar fluxos autônomos em ambientes corporativos.`;
+            }
+        }
+
+        function runLab5Tokens() {
+            const text = document.getElementById('lab5-input').value || "";
+            const container = document.getElementById('lab5-tokens-output');
+            const stats = document.getElementById('lab5-stats');
+            
+            const words = text.split(/\s+/).filter(Boolean);
+            let tokens = [];
+            words.forEach(w => {
+                if (w.length > 5) {
+                    tokens.push(w.substring(0, 4));
+                    tokens.push(w.substring(4));
+                } else {
+                    tokens.push(w);
+                }
+            });
+
+            const colors = ['bg-blue-500/20 text-blue-300 border-blue-500/40', 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', 'bg-amber-500/20 text-amber-300 border-amber-500/40', 'bg-purple-500/20 text-purple-300 border-purple-500/40', 'bg-rose-500/20 text-rose-300 border-rose-500/40'];
+            
+            container.innerHTML = tokens.map((t, idx) => `
+                <span class="px-2 py-1 rounded border font-mono text-xs ${colors[idx % colors.length]}">${t}</span>
+            `).join('');
+
+            stats.innerText = `Palavras: ${words.length} | Tokens Estimados: ${tokens.length} (~1.3x palavras)`;
+        }
+
+        function runLab5Temp() {
+            const temp = parseFloat(document.getElementById('lab5-temp-slider').value);
+            document.getElementById('lab5-temp-val').innerText = temp.toFixed(1);
+            
+            const container = document.getElementById('lab5-softmax-output');
+            let logits = [3.5, 2.1, 1.2, 0.8, -1.0];
+            let scaled = logits.map(l => Math.exp(l / Math.max(temp, 0.1)));
+            let sum = scaled.reduce((a, b) => a + b, 0);
+            let probs = scaled.map(s => (s / sum) * 100);
+
+            const options = [
+                {name: "azul", prob: probs[0]},
+                {name: "nublado", prob: probs[1]},
+                {name: "bonito", prob: probs[2]},
+                {name: "estrelado", prob: probs[3]},
+                {name: "roxo", prob: probs[4]}
+            ];
+
+            container.innerHTML = options.map(o => `
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-mono">
+                        <span>"${o.name}"</span>
+                        <span>${o.prob.toFixed(1)}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-[var(--secondary)] rounded-full overflow-hidden">
+                        <div class="h-full bg-[var(--primary)] transition-all" style="width: ${o.prob}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function runLab6() {
+            const size = parseFloat(document.getElementById('lab6-size').value);
+            const prec = parseFloat(document.getElementById('lab6-prec').value);
+
+            const vram = size * (prec / 8) * 1.2;
+            document.getElementById('lab6-vram').innerText = `${vram.toFixed(1)} GB`;
+
+            let compat = "";
+            if (vram <= 6) {
+                compat = "Roda com folga em GPU 8 GB (Notebook / RTX 4060) e Apple Silicon 8GB+";
+            } else if (vram <= 14) {
+                compat = "Roda em GPU 16 GB / 24 GB (RTX 4090) ou Mac M2/M3 16GB/32GB";
+            } else if (vram <= 22) {
+                compat = "Exige GPU 24 GB (RTX 3090/4090) ou Mac Studio 32GB";
+            } else if (vram <= 30) {
+                compat = "Exige Mac Studio 64GB ou dupla GPU / Cloud";
+            } else {
+                compat = "Exige cluster dedicado ou GPU Cloud A100 / H100 (80 GB)";
+            }
+            document.getElementById('lab6-compat').innerText = compat;
+        }
+
+        function setPromptPreset(type) {
+            if (type === 'comercial') {
+                document.getElementById('p-persona').value = "Diretor Comercial B2B Sênior";
+                document.getElementById('p-contexto').value = "Empresa de software fechando contrato enterprise de automação.";
+                document.getElementById('p-tarefa').value = "Escrever e-mail de proposta comercial matadora.";
+                document.getElementById('p-restricoes').value = "Tom profissional, direto, destacar ROI em 3 meses.";
+                document.getElementById('p-formato').value = "E-mail formatado com assunto, corpo e chamada para ação.";
+            } else if (type === 'contrato') {
+                document.getElementById('p-persona').value = "Advogado Especialista em Tecnologia e LGPD";
+                document.getElementById('p-contexto').value = "Revisão de contrato de fornecimento de IA em nuvem.";
+                document.getElementById('p-tarefa').value = "Identificar cláusulas abusivas e riscos de vazamento de dados.";
+                document.getElementById('p-restricoes').value = "Apontar riscos críticos e sugerir redação alternativa.";
+                document.getElementById('p-formato').value = "Tabela com cláusula original, risco identificado e sugestão.";
+            } else if (type === 'palestra') {
+                document.getElementById('p-persona').value = "Keynote Speaker Internacional de IA";
+                document.getElementById('p-contexto').value = "Palestra para C-level de grandes indústrias tradicionais.";
+                document.getElementById('p-tarefa').value = "Criar roteiro de abertura magnético de 10 minutos.";
+                document.getElementById('p-restricoes').value = "Usar analogias de palco e evitar termos hiper-técnicos.";
+                document.getElementById('p-formato').value = "Tópicos por minuto com ganchos de atenção.";
+            }
+            buildPrompt();
+        }
+
+        function buildPrompt() {
+            const p = document.getElementById('p-persona').value;
+            const c = document.getElementById('p-contexto').value;
+            const t = document.getElementById('p-tarefa').value;
+            const r = document.getElementById('p-restricoes').value;
+            const f = document.getElementById('p-formato').value;
+
+            const fullPrompt = `### ROLE / PERSONA:\n${p}\n\n### CONTEXTO:\n${c}\n\n### TAREFA:\n${t}\n\n### RESTRIÇÕES:\n${r}\n\n### FORMATO DE SAÍDA:\n${f}`;
+            document.getElementById('prompt-result').innerText = fullPrompt;
+
+            let filled = [p, c, t, r, f].filter(Boolean).length;
+            document.getElementById('prompt-strength').innerText = `Força: ${filled}/5 Pilares`;
+        }
+
+        function copyPromptText() {
+            const text = document.getElementById('prompt-result').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Prompt copiado para a área de transferência!");
+            }).catch(() => {
+                alert("Não foi possível copiar automaticamente. Selecione e copie manualmente.");
+            });
+        }
+
+        function runLab8() {
+            const exec = parseFloat(document.getElementById('lab8-exec-slider').value);
+            const horas = parseFloat(document.getElementById('lab8-horas-slider').value);
+            const custoHora = parseFloat(document.getElementById('lab8-ch-slider').value);
+            const tier = document.getElementById('lab8-tier').value;
+
+            document.getElementById('lab8-exec').innerText = exec;
+            document.getElementById('lab8-horas').innerText = horas;
+            document.getElementById('lab8-custohora').innerText = custoHora;
+
+            let costPer1M = 1.50;
+            if (tier === 'flash') costPer1M = 0.15;
+            if (tier === 'frontier') costPer1M = 10.00;
+
+            const totalTokensM = (exec * 2000) / 1000000;
+            const custoUsd = totalTokensM * costPer1M;
+            const custoBrl = custoUsd * 5.20;
+
+            const econBrl = horas * custoHora;
+            const roi = custoBrl > 0 ? ((econBrl - custoBrl) / custoBrl) * 100 : 0;
+
+            document.getElementById('lab8-res-custo').innerText = `R$ ${custoBrl.toFixed(2)}`;
+            document.getElementById('lab8-res-econ').innerText = `R$ ${econBrl.toLocaleString('pt-BR', {maximumFractionDigits: 0})}`;
+            document.getElementById('lab8-res-roi').innerText = `${roi.toFixed(0)} %`;
+        }
+
+        // Flashcards Lógica
+        function renderFlashcards() {
+            const filtered = flashcardModFilter === "todos" 
+                ? flashcardsData 
+                : flashcardsData.filter(f => f.modulo.toString() === flashcardModFilter);
+
+            if (flashcardIndex >= filtered.length) {
+                flashcardIndex = 0;
+            }
+
+            const card = filtered[flashcardIndex] || flashcardsData[0];
+            document.getElementById('flashcard-counter').innerText = `Cartão ${flashcardIndex + 1} / ${filtered.length}`;
+            document.getElementById('flashcard-badge').innerText = `Módulo ${card.modulo}`;
+            document.getElementById('flashcard-front').innerText = card.front;
+            document.getElementById('flashcard-back').innerText = card.back;
+            document.getElementById('flashcard-back').classList.add('hidden');
+            flashcardFlipped = false;
+
+            const masteredTotal = Object.values(masteredFlashcards).filter(Boolean).length;
+            document.getElementById('flashcard-mastered-count').innerText = masteredTotal;
+        }
+
+        function filterFlashcards() {
+            flashcardModFilter = document.getElementById('flashcard-mod-filter').value;
+            flashcardIndex = 0;
+            renderFlashcards();
+        }
+
+        function flipFlashcard() {
+            flashcardFlipped = !flashcardFlipped;
+            const backEl = document.getElementById('flashcard-back');
+            if (flashcardFlipped) {
+                backEl.classList.remove('hidden');
+            } else {
+                backEl.classList.add('hidden');
+            }
+        }
+
+        function shuffleFlashcards() {
+            flashcardsData.sort(() => Math.random() - 0.5);
+            flashcardIndex = 0;
+            renderFlashcards();
+        }
+
+        function rateFlashcard(status) {
+            const filtered = flashcardModFilter === "todos" 
+                ? flashcardsData 
+                : flashcardsData.filter(f => f.modulo.toString() === flashcardModFilter);
+            const card = filtered[flashcardIndex];
+            
+            const cardKey = `m${card.modulo}-${card.front.substring(0, 15)}`;
+            if (status === 'dominado') {
+                masteredFlashcards[cardKey] = true;
+            } else {
+                masteredFlashcards[cardKey] = false;
+            }
+            safeSet("ia_mastered_flashcards", masteredFlashcards);
+
+            flashcardIndex = (flashcardIndex + 1) % filtered.length;
+            renderFlashcards();
+        }
+
+        // Simulado Lógica
+        function initSimulado() {
+            simuladoMode = document.getElementById('simulado-mode-select').value;
+            simuladoSubmitted = false;
+            simuladoAnswers = {};
+
+            let allQ = [];
+            lessonsData.forEach(l => {
+                if (l.quiz && l.quiz.pergunta && l.quiz.alternativas.length >= 3) {
+                    allQ.push({
+                        id: l.id,
+                        modulo: l.modulo,
+                        moduloTitulo: l.moduloTitulo,
+                        quiz: l.quiz
+                    });
+                }
+            });
+
+            if (simuladoMode === 'mini') {
+                allQ.sort(() => Math.random() - 0.5);
+                simuladoQuestions = allQ.slice(0, 15);
+            } else if (simuladoMode === 'completo') {
+                simuladoQuestions = allQ;
+            } else if (simuladoMode.startsWith('m')) {
+                const modNum = parseInt(simuladoMode.replace('m', ''));
+                simuladoQuestions = allQ.filter(q => q.modulo === modNum);
+            }
+
+            renderSimulado();
+        }
+
+        function changeSimuladoMode() {
+            initSimulado();
+        }
+
+        function renderSimulado() {
+            const container = document.getElementById('simulado-questions-container');
+            container.innerHTML = '';
+
+            if (simuladoQuestions.length === 0) {
+                container.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] text-center py-8">Nenhuma questão encontrada para este filtro.</p>';
+                return;
+            }
+
+            simuladoQuestions.forEach((item, index) => {
+                const q = item.quiz;
+                const userAns = simuladoAnswers[item.id];
+                const qDiv = document.createElement('div');
+                qDiv.className = "p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-4 shadow-sm";
+                
+                qDiv.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--primary)] font-bold">Questão ${index + 1} — Aula ${item.id} (Módulo ${item.modulo})</span>
+                    </div>
+                    <p class="text-xs font-bold text-[var(--foreground)] leading-relaxed">${q.pergunta}</p>
+                    <div class="space-y-2">
+                        ${q.alternativas.map(alt => {
+                            let borderClass = "border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)]";
+                            if (simuladoSubmitted) {
+                                if (alt.letra === q.gabarito) borderClass = "border-[var(--success)] bg-[var(--success)]/10";
+                                else if (userAns === alt.letra && alt.letra !== q.gabarito) borderClass = "border-[var(--error)] bg-[var(--error)]/10";
+                            } else if (userAns === alt.letra) {
+                                borderClass = "border-[var(--primary)] bg-[var(--primary)]/10";
+                            }
+                            return `
+                                <label class="flex items-start space-x-3 p-3 rounded-lg border ${borderClass} cursor-pointer transition-all">
+                                    <input type="radio" name="sim-${item.id}" value="${alt.letra}" ${userAns === alt.letra ? 'checked' : ''} ${simuladoSubmitted ? 'disabled' : ''} onchange="setSimuladoAnswer('${item.id}', '${alt.letra}')" class="mt-0.5 text-[var(--primary)]">
+                                    <span class="text-xs text-[var(--foreground)] leading-relaxed"><strong class="font-bold">${alt.letra})</strong> ${alt.texto}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                    ${simuladoSubmitted ? `<p class="text-xs text-[var(--muted-foreground)] mt-2"><strong>Explicação:</strong> ${q.justificativa}</p>` : ''}
+                `;
+                container.appendChild(qDiv);
+            });
+
+            if (!simuladoSubmitted) {
+                const submitDiv = document.createElement('div');
+                submitDiv.className = "flex justify-center pt-4";
+                submitDiv.innerHTML = `<button onclick="submitSimulado()" class="px-6 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-85 shadow-md transition-all">Enviar Simulado e Ver Resultado</button>`;
+                container.appendChild(submitDiv);
+            } else {
+                let correctCount = 0;
+                let modStats = {};
+
+                simuladoQuestions.forEach(item => {
+                    const isCorrect = simuladoAnswers[item.id] === item.quiz.gabarito;
+                    if (isCorrect) correctCount++;
+                    if (!modStats[item.modulo]) modStats[item.modulo] = {correct: 0, total: 0};
+                    modStats[item.modulo].total++;
+                    if (isCorrect) modStats[item.modulo].correct++;
+                });
+
+                const totalQs = simuladoQuestions.length;
+                const pct = totalQs > 0 ? Math.round((correctCount / totalQs) * 100) : 0;
+
+                const scoreDiv = document.createElement('div');
+                scoreDiv.className = "p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] text-center space-y-4 shadow-md";
+                scoreDiv.innerHTML = `
+                    <h3 class="text-base font-bold text-[var(--foreground)]">Resultado Final do Simulado</h3>
+                    <div class="text-2xl font-extrabold text-[var(--primary)]">${correctCount} / ${totalQs} (${pct}%)</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-2xl mx-auto my-2 text-xs">
+                        ${Object.keys(modStats).map(mod => {
+                            const st = modStats[mod];
+                            const modPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+                            return `
+                                <div class="p-2 rounded border border-[var(--border)] bg-[var(--content)]">
+                                    <span class="block text-[var(--muted-foreground)]">Módulo ${mod}</span>
+                                    <strong class="text-[var(--foreground)]">${st.correct} / ${st.total}</strong> (${modPct}%)
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)]">${pct >= 70 ? 'Parabéns! Excelente domínio dos conceitos avaliados.' : 'Bom esforço! Recomendamos revisar as aulas e flashcards para fixar os pontos críticos.'}</p>
+                    <button onclick="resetSimulado()" class="px-5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Refazer Simulado</button>
+                `;
+                container.prepend(scoreDiv);
+            }
+        }
+
+        function setSimuladoAnswer(lessonId, letra) {
+            simuladoAnswers[lessonId] = letra;
+        }
+
+        function submitSimulado() {
+            simuladoSubmitted = true;
+            renderSimulado();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetSimulado() {
+            simuladoAnswers = {};
+            simuladoSubmitted = false;
+            renderSimulado();
+        }
+
+        // Glossário Lógica
+        function renderGlossary() {
+            const grid = document.getElementById('glossary-grid');
+            grid.innerHTML = '';
+
+            const filtered = glossaryData.filter(g => 
+                g.termo.toLowerCase().includes(glossarySearchQuery.toLowerCase()) || 
+                g.definicao.toLowerCase().includes(glossarySearchQuery.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p class="text-xs text-[var(--muted-foreground)] col-span-2 text-center py-6">Nenhum termo encontrado.</p>';
+                return;
+            }
+
+            filtered.forEach(g => {
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-2 hover:border-[var(--primary)] transition-all";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold text-[var(--foreground)]">${g.termo}</h3>
+                        <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">${g.modulo}</span>
+                    </div>
+                    <p class="text-xs text-[var(--foreground)] leading-relaxed">${g.definicao}</p>
+                    <div class="text-xs text-[var(--primary)] bg-[var(--primary)]/10 px-2.5 py-1.5 rounded-lg border border-[var(--primary)]/20">
+                        <strong>Analogia:</strong> ${g.analogia}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterGlossary() {
+            glossarySearchQuery = document.getElementById('glossary-search').value;
+            renderGlossary();
+        }
+    </script>
+</body>
+</html>
