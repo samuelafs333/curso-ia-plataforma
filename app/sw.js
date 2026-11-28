@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ia-pocket-v1';
+const CACHE_NAME = 'ia-pocket-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './app.js',
   './data.js',
   './manifest.json',
+  './TUTOR_GEMINI.md',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'

@@ -8,6 +8,9 @@ https://samuelafs333.github.io/curso-ia-plataforma/app/
 **🖥 Plataforma Completa Desktop / Navegador:**
 https://samuelafs333.github.io/curso-ia-plataforma/
 
+**🤖 Tutor Gemini (Prompt Mestre de Conversa & Resumo Compacto):**
+[TUTOR_GEMINI.md](./TUTOR_GEMINI.md) — Copie e cole em qualquer chat do Gemini (celular ou PC) para estudar conversando, tirar dúvidas, responder a perguntas e validar módulos interativamente!
+
 ---
 
 ## O que você encontra na plataforma

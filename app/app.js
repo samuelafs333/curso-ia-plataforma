@@ -217,6 +217,19 @@
         <div class="muted">Conclua aulas para manter sua sequência diária ativa.</div>
       </div>
 
+      <div class="card" style="border:1px solid rgba(139,92,246,0.35);background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(59,130,246,0.05))">
+        <div class="row" style="margin-bottom:6px">
+          <div>
+            <div class="h3" style="display:flex;align-items:center;gap:6px"><span>🤖</span> Tutor Gemini no Chat</div>
+            <div class="muted">Estude conversando no celular: tire dúvidas, responda perguntas e valide cada módulo.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-primary btn-sm" onclick="copyGeminiPrompt()" style="flex:1">📋 Copiar Prompt Mestre</button>
+          <a href="./TUTOR_GEMINI.md" target="_blank" class="btn btn-sm" style="text-decoration:none;display:inline-flex;align-items:center">Abrir Guia ↗</a>
+        </div>
+      </div>
+
       ${!isStandalone ? `
       <div class="card">
         <div class="row">
@@ -1227,8 +1240,17 @@
     document.getElementById('modal-body').innerHTML = html;
     document.getElementById('modal-bg').classList.add('open');
   }
-  window.closeModal = function () {
-    document.getElementById('modal-bg').classList.remove('open');
+  window.copyGeminiPrompt = async function () {
+    try {
+      const res = await fetch('./TUTOR_GEMINI.md');
+      if (res.ok) {
+        const text = await res.text();
+        await navigator.clipboard.writeText(text);
+        showToast('📋 Prompt copiado! Cole no chat do Gemini.');
+        return;
+      }
+    } catch (_) {}
+    window.open('./TUTOR_GEMINI.md', '_blank');
   };
 
   // Inicialização + Service Worker Offline
